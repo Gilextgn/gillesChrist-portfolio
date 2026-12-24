@@ -37,6 +37,8 @@ export type Project = {
   role: string;
   links: { label: string; href: string; kind: "site" | "code" }[];
   images: ProjectImage[];
+  /** true si les captures sont prises sur téléphone (format vertical) */
+  capturesMobiles?: boolean;
   /** Lien externe vers une démo vidéo (ex. Google Drive). Laissé vide, le bouton est masqué. */
   demo?: { label: string; href: string };
   details?: { title: string; items: string[] }[];
@@ -129,8 +131,15 @@ export const projects: Project[] = [
     role:
       "Conçu et développé seul, de bout en bout : analyse des règles métier, architecture, backend, frontend, sécurité, tests, déploiement et réflexion sur le modèle commercial (frais d'installation puis abonnement).",
     links: [],
-    // Ajoute tes captures : gallery("sigs", ["Tableau de bord SIGS…", "…"])
-    images: [],
+    images: gallery(
+      "sigs",
+      [
+        "SIGS — page d'accueil : élèves, classes et paiements réunis dans un seul tableau de bord",
+        "SIGS — les points forts : suivi des paiements, reçus, rôles et sauvegardes automatiques",
+        "SIGS — page de connexion, avec l'illustration de la caisse « Encaissez en trois gestes »",
+      ],
+      "png"
+    ),
     details: [
       {
         title: "Scolarité",
@@ -224,13 +233,14 @@ export const projects: Project[] = [
     role: "Conception, design UI/UX et développement complet, en solo.",
     links: [{ label: "Voir le site", href: "https://edeal-mu.vercel.app", kind: "site" }],
     // Vérifie que chaque texte alternatif décrit bien la capture correspondante
+    capturesMobiles: true,
     images: gallery("edeal", [
-      "eDeal — tableau de bord d'une boutique de téléphones, interface sombre à accent orange",
-      "eDeal — liste du stock de téléphones suivi par numéro IMEI",
-      "eDeal — fiche d'état d'un téléphone en dépôt-vente",
-      "eDeal — enregistrement d'une vente",
-      "eDeal — compte et solde d'un dealer",
-      "eDeal — écran de connexion par e-mail ou Google",
+      "eDeal — accueil d'une boutique : total vendu sur 30 jours, raccourcis et téléphones en stock (thème sombre)",
+      "eDeal — liste du stock avec recherche par numéro IMEI",
+      "eDeal — ajout d'un appareil : l'IMEI est lu automatiquement depuis une photo",
+      "eDeal — choix de la boutique dans laquelle on travaille, avec son rôle (thème clair)",
+      "eDeal — soldes des dealers : ce que chacun doit ou a déjà réglé",
+      "eDeal — historique des ventes de la boutique",
     ]),
   },
   {
@@ -280,7 +290,15 @@ export const projects: Project[] = [
     stack: ["htmlcss"],
     role: "Intégration.",
     links: [{ label: "Voir le site", href: "https://gilextgn.github.io/fluxdigital/", kind: "site" }],
-    images: [],
+    images: gallery(
+      "fluxdigital",
+      [
+        "FluxDigital — page d'accueil : « L'agence qui donne vie à vos idées », avec une illustration sur écran",
+        "FluxDigital — section « Une approche 360° » : design produit, développement, SEO et data",
+        "FluxDigital — section « Nos créations » : trois projets présentés en cartes illustrées",
+      ],
+      "png"
+    ),
   },
   {
     slug: "calicali",
@@ -294,7 +312,13 @@ export const projects: Project[] = [
     stack: ["htmlcss"],
     role: "Conception et intégration.",
     links: [{ label: "Voir le site", href: "https://gilextgn.github.io/calicali_siteweb/", kind: "site" }],
-    images: [],
+    images: gallery("calicali", [
+      "CaliCali — page d'accueil du restaurant, titre en style graffiti sur une photo de terrasse",
+      "CaliCali — section « Notre style urbain » avec texte de présentation et photo",
+      "CaliCali — « Carte urbaine » : trois plats présentés en cartes avec leur prix",
+      "CaliCali — « Street Talk » : carrousel d'avis de clients",
+      "CaliCali — « Contact + Résas » : coordonnées et formulaire de contact",
+    ]),
   },
 ];
 

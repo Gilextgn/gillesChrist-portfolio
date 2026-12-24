@@ -53,12 +53,18 @@ export default async function ProjectPage({ params }: Params) {
 
   const numero = String(position + 1).padStart(2, "0");
 
+  // « 1 technologie » au singulier, « 3 technologies » au pluriel
+  let texteStack = projet.stack.length + " technologies";
+  if (projet.stack.length === 1) {
+    texteStack = "1 technologie";
+  }
+
   // Les 4 informations affichées sous le titre
   const infos = [
     { titre: "Catégorie", valeur: projet.category },
     { titre: "Équipe", valeur: projet.team || "—" },
     { titre: "Statut", valeur: projet.status || "Livré" },
-    { titre: "Stack", valeur: projet.stack.length + " technologies" },
+    { titre: "Stack", valeur: texteStack },
   ];
 
   return (

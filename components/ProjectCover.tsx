@@ -28,6 +28,45 @@ export default function ProjectCover({ project, sizes, priority = false, classNa
   const images = project.images;
   const cadre = "relative block aspect-video w-full overflow-hidden rounded-2xl " + className;
 
+  // ─── Cas 1 bis : captures de téléphone (format vertical) ───
+  // On montre les 3 premières côte à côte, comme 3 téléphones posés sur la couleur du projet.
+  if (images.length > 0 && project.capturesMobiles) {
+    const troisPremieres = images.slice(0, 3);
+    const fond = "radial-gradient(120% 120% at 0% 0%, " + project.accent + " 0%, #16100D 100%)";
+
+    return (
+      <>
+        <button
+          type="button"
+          onClick={() => setImageOuverte(0)}
+          aria-label={"Agrandir les images de " + project.title}
+          className={"group/couverture " + cadre}
+          style={{ background: fond }}
+        >
+          <div className="absolute inset-x-0 top-[8%] flex h-[105%] justify-center gap-[4%] transition-transform duration-700 group-hover/couverture:-translate-y-[4%]">
+            {troisPremieres.map((image, position) => {
+              // Le téléphone du milieu est un peu plus haut que les deux autres
+              const decalage = position === 1 ? "" : "mt-[6%]";
+              return (
+                <div key={image.src} className={"relative aspect-[1/2.16] h-full overflow-hidden rounded-[1.2rem] border-4 border-black/70 shadow-2xl " + decalage}>
+                  <Image src={image.src} alt={image.alt} fill sizes="(min-width: 1024px) 220px, 30vw" priority={priority} className="object-cover object-top" />
+                </div>
+              );
+            })}
+          </div>
+
+          {images.length > 1 && (
+            <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-night/80 px-3 py-1.5 text-xs font-semibold text-fg backdrop-blur">
+              <Images className="size-3.5" aria-hidden="true" /> {images.length} captures
+            </span>
+          )}
+        </button>
+
+        {imageOuverte !== null && <Lightbox images={images} index={imageOuverte} onChange={setImageOuverte} onClose={() => setImageOuverte(null)} />}
+      </>
+    );
+  }
+
   // ─── Cas 1 : le projet a des images ───
   if (images.length > 0) {
     const premiere = images[0];
