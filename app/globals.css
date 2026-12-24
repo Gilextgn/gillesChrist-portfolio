@@ -1,0 +1,223 @@
+@import "tailwindcss";
+
+/*
+  ══════════ RÉGLAGES DE TAILWIND ══════════
+  Ici on crée nos propres classes Tailwind :
+  - polices : font-sans, font-display, font-tech, font-mono, font-signature
+  - couleurs : bg-night, text-fg, text-muted, bg-accent, text-ochre…
+  Les couleurs pointent vers des variables (--c-…) définies plus bas,
+  qui changent selon le mode clair ou sombre.
+*/
+@theme inline {
+  --font-sans: var(--font-inter-tight), system-ui, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-signature: var(--font-mrs), cursive;
+  --font-mono: var(--font-jb), ui-monospace, monospace;
+  --font-tech: var(--font-chakra), var(--font-inter-tight), sans-serif;
+
+  /* Couleurs pilotées par le thème (voir :root plus bas) */
+  --color-night: var(--c-bg);
+  --color-night-2: var(--c-surface);
+  --color-night-3: var(--c-surface-2);
+  --color-fg: var(--c-fg);
+  --color-muted: var(--c-muted);
+  --color-accent: var(--c-accent);
+  --color-on-accent: var(--c-on-accent);
+  --color-ochre: var(--c-ochre);
+  --color-olive: var(--c-olive);
+  /* Bloc terre cuite (contact, « En ce moment ») — identique dans les deux thèmes */
+  --color-block: #7C3520;
+  --color-block-fg: #F6EBDD;
+  --color-ink: #1E1612;
+}
+
+/* ── Mode sombre (par défaut) ── */
+:root {
+  --c-bg: #16100D;
+  --c-surface: #201814;
+  --c-surface-2: #2B211B;
+  --c-fg: #F3E9DC;
+  --c-muted: #B5A595;
+  --c-accent: #C9673F;
+  --c-on-accent: #16100D;
+  --c-ochre: #DDA457;
+  --c-olive: #9DB07A;
+  color-scheme: dark;
+}
+
+/* ── Mode clair ── */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --c-bg: #F4ECE1;
+    --c-surface: #FBF6EF;
+    --c-surface-2: #EADFD0;
+    --c-fg: #1E1612;
+    --c-muted: #6E5D50;
+    --c-accent: #A9502C;
+    --c-on-accent: #FBF6EF;
+    --c-ochre: #9A6418;
+    --c-olive: #5F7A3A;
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --c-bg: #F4ECE1;
+  --c-surface: #FBF6EF;
+  --c-surface-2: #EADFD0;
+  --c-fg: #1E1612;
+  --c-muted: #6E5D50;
+  --c-accent: #A9502C;
+  --c-on-accent: #FBF6EF;
+  --c-ochre: #9A6418;
+  --c-olive: #5F7A3A;
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+  background: var(--c-bg);
+}
+
+body {
+  background: var(--c-bg);
+  color: var(--c-fg);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+::selection {
+  background: var(--c-accent);
+  color: var(--c-on-accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--c-ochre);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Zone toujours sombre (barre de navigation, bande) quel que soit le thème */
+.force-dark {
+  --c-bg: #16100D;
+  --c-surface: #201814;
+  --c-surface-2: #2B211B;
+  --c-fg: #F3E9DC;
+  --c-muted: #B5A595;
+  --c-accent: #C9673F;
+  --c-on-accent: #16100D;
+  --c-ochre: #DDA457;
+  color-scheme: dark;
+}
+
+/* Fraunces : réglage « doux » pour les titres */
+.font-display {
+  font-variation-settings: "SOFT" 50, "WONK" 0;
+}
+
+/*
+  Écho typographique (le grand nom de l'accueil).
+  On affiche 5 copies du nom derrière le vrai nom.
+  Chaque copie reçoit un numéro --i (de 1 à 5) :
+  plus le numéro est grand, plus la copie est haute et pâle.
+*/
+.echo {
+  position: relative;
+  display: inline-block;
+}
+.echo-ghost {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+  color: var(--echo-color, var(--c-accent));
+  /* Transparence : copie 1 → 0.25, copie 5 → 0.05 */
+  opacity: calc(0.3 - var(--i) * 0.05);
+  /* Décalage vers le haut : 0.16 fois la taille du texte, multiplié par le numéro */
+  transform: translateY(calc(var(--i) * -0.16em));
+  z-index: -1;
+}
+/* Au chargement, les copies se déploient vers le haut, l'une après l'autre */
+.js .echo-ghost {
+  animation: echo-up 1.4s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+  animation-delay: calc(250ms + var(--i) * 90ms);
+}
+@keyframes echo-up {
+  from {
+    transform: translateY(0);
+    opacity: 0;
+  }
+}
+
+/*
+  Formes découpées avec clip-path : on donne la liste des coins du polygone (x y).
+  .notch    → carte avec une petite marche en haut à gauche (services)
+  .notch-lg → cadre avec deux coins coupés en biais (portrait « À propos »)
+*/
+.notch {
+  clip-path: polygon(0 18px, 30% 18px, calc(30% + 18px) 0, 100% 0, 100% 100%, 0 100%);
+}
+.notch-lg {
+  clip-path: polygon(0 0, calc(100% - 64px) 0, 100% 64px, 100% 100%, 64px 100%, 0 calc(100% - 64px));
+}
+
+/* ══════════ ANIMATIONS ══════════
+  « cubic-bezier(0.2, 0.7, 0.2, 1) » = courbe de vitesse : rapide au début, très douce à la fin.
+  « var(--d, 0ms) » = le retard donné par le composant (0 ms s'il n'y en a pas).
+*/
+
+/* Apparition au défilement (composant Reveal).
+   Seulement si JavaScript fonctionne (classe .js sur <html>) : sinon le contenu reste visible. */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--d, 0ms);
+}
+.js .reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Entrée des éléments de l'accueil au chargement de la page.
+   Une animation « from » seule part de cet état et revient à l'état normal. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+.rise {
+  animation: rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+
+/* Apparition en fondu (lightbox, détails des services) */
+@keyframes lb-in {
+  from {
+    opacity: 0;
+  }
+}
+.lb-in {
+  animation: lb-in 0.2s ease-out;
+}
+
+/* Si le visiteur a demandé « moins d'animations » dans les réglages de son appareil :
+   on coupe presque toutes les animations. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.001ms !important;
+    animation-duration: 0.001ms !important;
+  }
+}
